@@ -1,0 +1,336 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Velocidad Lectora</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+   
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Botón base con transiciones y sombras mejoradas */
+        .btn {
+            @apply w-full px-4 py-5 rounded-xl shadow-lg text-lg font-bold text-white transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl;
+        }
+        /* Colores específicos para botones de acción */
+        .btn-blue {
+            @apply bg-blue-600 hover:bg-blue-700;
+        }
+        .btn-green {
+            @apply bg-green-600 hover:bg-green-700;
+        }
+        .btn-red {
+            @apply bg-red-500 hover:bg-red-600;
+        }
+        .btn-gray {
+            @apply bg-gray-500 hover:bg-gray-600 text-white;
+        }
+       
+        /* Gradientes para los botones de nivel */
+        .btn-level-0 { @apply bg-gradient-to-r from-gray-400 to-gray-600; }
+        .btn-level-1 { @apply bg-gradient-to-r from-cyan-500 to-blue-500; }
+        .btn-level-2 { @apply bg-gradient-to-r from-green-400 to-blue-500; }
+        .btn-level-3 { @apply bg-gradient-to-r from-yellow-400 to-orange-500; }
+        .btn-level-4 { @apply bg-gradient-to-r from-purple-500 to-pink-500; }
+        .btn-level-5 { @apply bg-gradient-to-r from-red-500 to-orange-500; }
+        .btn-level-6 { @apply bg-gradient-to-r from-indigo-500 to-blue-600; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center min-h-screen p-4">
+
+
+    <!-- Contenedor principal con sombra y bordes redondeados mejorados -->
+    <div class="bg-white p-6 sm:p-10 rounded-2xl shadow-2xl w-full max-w-3xl mx-auto">
+
+
+        <!-- Pantalla de Bienvenida -->
+        <div id="screen-welcome" class="text-center">
+            <!-- Título con gradiente de texto -->
+            <h1 class="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-700 mb-4">
+                Juego de Velocidad Lectora
+            </h1>
+            <p class="text-xl text-gray-700 mb-10">¡Hola desde Tomares! 👋<br>Elige tu nivel para empezar a practicar.</p>
+           
+            <!-- Botones de nivel con clases de estilo específicas -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-5">
+                <button data-grade="0" class="btn btn-level-0">Nivel Inicial</button>
+                <button data-grade="1" class="btn btn-level-1">1er Nivel</button>
+                <button data-grade="2" class="btn btn-level-2">2º Nivel</button>
+                <button data-grade="3" class="btn btn-level-3">3er Nivel</button>
+                <button data-grade="4" class="btn btn-level-4">4º Nivel</button>
+                <button data-grade="5" class="btn btn-level-5">5º Nivel</button>
+                <button data-grade="6" class="btn btn-level-6">6º Nivel</button>
+            </div>
+        </div>
+
+
+        <!-- Pantalla de Lectura -->
+        <div id="screen-reading" class="hidden">
+            <h2 id="text-grade-title" class="text-2xl sm:text-3xl font-semibold text-gray-700 text-center mb-6"></h2>
+           
+            <!-- Contenedor de texto con nuevo color de fondo y tamaño -->
+            <div id="text-to-read-container" class="bg-indigo-50 p-8 rounded-xl border border-indigo-100 flex items-center justify-center h-52 sm:h-72">
+                <!-- Texto de lectura más grande y con color destacado -->
+                <p id="text-content" class="text-6xl sm:text-8xl font-bold text-indigo-800 text-center"></p>
+            </div>
+           
+            <div id="reading-buttons" class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <button id="start-btn" class="btn btn-green text-2xl py-6">Comenzar a Leer</button>
+                <button id="back-btn" class="btn btn-gray">Elegir otro nivel</button>
+            </div>
+        </div>
+
+
+        <!-- Pantalla de Resultados -->
+        <div id="screen-results" class="hidden text-center">
+            <!-- Título de resultados con gradiente -->
+            <h2 class="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 mb-4">
+                ¡Prueba Completada!
+            </h2>
+           
+            <div class="bg-green-50 p-8 rounded-xl border border-green-200">
+                <p id="result-feedback" class="text-xl sm:text-2xl text-gray-800 leading-relaxed"></p>
+            </div>
+
+
+            <!-- Botón de siguiente nivel con gradiente -->
+            <button id="next-action-btn" class="btn bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 mt-8 w-auto mx-auto px-10 py-4 text-xl">
+                Siguiente Nivel
+            </button>
+        </div>
+
+
+    </div>
+
+
+    <script>
+        // El JavaScript es el mismo que proporcionaste, ya que funciona perfectamente.
+        const GRADE_DATA = {
+            0: {
+                ppmTarget: 30,
+                texts: [
+                    { title: "Sílabas Lentas", content: "GENERATE_SYLLABLES" }
+                ]
+            },
+            1: {
+                ppmTarget: 50,
+                texts: [
+                    { title: "Nivel 1: Sílabas", content: "GENERATE_SYLLABLES" },
+                    { title: "Nivel 2: Palabras", content: "mamá papá sol luna sapo mesa loma pato tela suma pelo ola" },
+                    { title: "Nivel 3: Frases", content: "Mi mamá me mima. El sol sale. Papá patea la pelota. La mesa es bonita. El sapo pasea." }
+                ]
+            },
+            2: {
+                ppmTarget: 75,
+                texts: [
+                    { title: "Nivel 1: Frases Cortas", content: "El perro corre. El gato duerme. Me gusta jugar. Veo un pájaro azul. La flor es roja." },
+                    { title: "Nivel 2: Texto Sencillo", content: "En el gran parque de la ciudad, los niños juegan alegres. Tienen una pelota roja y grande. Un pájaro canta en la rama de un árbol. Es un día muy feliz y soleado para todos. Comen un bocadillo." }
+                ]
+            },
+            3: {
+                ppmTarget: 100,
+                texts: [
+                    { title: "Nivel 1: Narración Breve", content: "Había una vez un barco. El barco navegaba por el mar. Llevaba un tesoro. Un pirata bueno era el capitán. El pirata cantaba una canción." },
+                    { title: "Nivel 2: Texto Narrativo", content: "Laura fue a la biblioteca del barrio. Quería encontrar un libro de aventuras. En la estantería de fantasía, encontró uno sobre un pirata valiente. Se sentó en una silla cómoda de color azul y empezó a leer. Le encantaba imaginar todos esos mundos nuevos y mágicos." }
+                ]
+            },
+            4: {
+                ppmTarget: 120,
+                texts: [
+                    { title: "Nivel 1: Texto Descriptivo", content: "Los leones son animales salvajes. Viven en África. Comen carne. El león es el rey de la selva. Las leonas cazan. Los cachorros juegan juntos." },
+                    { title: "Nivel 2: Texto Informativo", content: "El sistema solar está formado por ocho planetas. Todos giran alrededor de una gran estrella, el Sol. La Tierra es nuestro hogar. Marte, conocido como el planeta rojo, tiene la montaña más alta. Júpiter es el planeta más grande de todos. Los astronautas viajan al espacio para estudiar las estrellas." }
+                ]
+            },
+            5: {
+                ppmTarget: 140,
+                texts: [
+                    { title: "Nivel 1: Texto Expositivo", content: "Un volcán es una montaña que echa fuego. La lava es roca muy caliente. Sale del interior de la Tierra. Cuando un volcán entra en erupción, es peligroso. El humo y la ceniza cubren el cielo." },
+                    { title: "Nivel 2: Texto Científico", content: "La selva amazónica es el bosque tropical más extenso del mundo. Se encuentra en América del Sur. Alberga millones de especies de plantas, insectos y animales, muchos aún sin descubrir. Los científicos están muy preocupados por la deforestación. Proteger esta selva es vital para mantener el equilibrio del clima en todo el planeta." }
+                ]
+            },
+            6: {
+                ppmTarget: 160,
+                texts: [
+                    { title: "Nivel 1: Texto Histórico-Social", content: "La democracia nació en Grecia, en la ciudad de Atenas. Los ciudadanos votaban para tomar decisiones. No todos podían votar, pero fue un gran invento. Hoy, la democracia es muy importante en muchos países. Permite a la gente elegir a sus gobernantes." },
+                    { title: "Nivel 2: Texto Histórico-Complejo", content: "La Revolución Industrial, que comenzó en Gran Bretaña a finales del siglo XVIII, transformó radicalmente las sociedades, que pasaron de ser agrícolas a industriales. La invención de la máquina de vapor fue un hito crucial, ya que impulsó el desarrollo de fábricas, el ferrocarril y el transporte. Este período trajo un enorme progreso tecnológico y económico, pero también planteó nuevos desafíos sociales." }
+                ]
+            }
+        };
+
+
+        let currentGrade = 0;
+        let currentSubLevel = 0;
+        let currentPpmTarget = 0;
+        let rsvpInterval = null;
+
+
+        const screenWelcome = document.getElementById('screen-welcome');
+        const screenReading = document.getElementById('screen-reading');
+        const screenResults = document.getElementById('screen-results');
+
+
+        const textGradeTitle = document.getElementById('text-grade-title');
+        const textContent = document.getElementById('text-content');
+        const readingButtons = document.getElementById('reading-buttons');
+
+
+        const startBtn = document.getElementById('start-btn');
+        const backBtn = document.getElementById('back-btn');
+        const nextActionBtn = document.getElementById('next-action-btn');
+
+
+        const resultFeedback = document.getElementById('result-feedback');
+
+
+        function showScreen(screenId) {
+            clearTimeout(rsvpInterval);
+
+
+            screenWelcome.classList.add('hidden');
+            screenReading.classList.add('hidden');
+            screenResults.classList.add('hidden');
+
+
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+
+        function selectGrade(grade, subLevel = 0) {
+            const gradeData = GRADE_DATA[grade];
+            if (!gradeData) return;
+
+
+            const textData = gradeData.texts[subLevel];
+            if (!textData) {
+                // Si no hay más subniveles, vuelve al inicio (completó el grado)
+                showScreen('screen-welcome');
+                return;
+            }
+
+
+            currentGrade = grade;
+            currentSubLevel = subLevel;
+            currentPpmTarget = gradeData.ppmTarget;
+
+
+            let levelName = (grade === "0") ? "Nivel Inicial" : `${grade}º Nivel`;
+            textGradeTitle.innerText = `${levelName} - ${textData.title}`;
+            textContent.innerText = "¡Listo!";
+           
+            readingButtons.classList.remove('hidden');
+            startBtn.classList.remove('hidden');
+            backBtn.classList.remove('hidden');
+           
+            showScreen('screen-reading');
+        }
+
+
+        function startRsvp() {
+            readingButtons.classList.add('hidden');
+
+
+            const textData = GRADE_DATA[currentGrade].texts[currentSubLevel];
+           
+            let content = textData.content;
+           
+            if (content === "GENERATE_SYLLABLES") {
+                content = generateRandomSyllables(25);
+            }
+           
+            const words = content.trim().split(/\s+/);
+           
+            // Calcula el retraso en milisegundos basado en las palabras por minuto (PPM)
+            const delayInMs = (60 / currentPpmTarget) * 1000;
+           
+            let index = 0;
+
+
+            function showNextWord() {
+                if (index < words.length) {
+                    const currentWord = words[index];
+                    textContent.innerText = currentWord;
+                   
+                    let currentDelay = delayInMs;
+                    // Añade una pausa extra para signos de puntuación
+                    if (currentWord.endsWith('.') || currentWord.endsWith('?') || currentWord.endsWith('!') || currentWord.endsWith(',')) {
+                        currentDelay = delayInMs * 1.5; // Pausa un 50% más larga
+                    }
+
+
+                    index++;
+                   
+                    rsvpInterval = setTimeout(showNextWord, currentDelay);
+                } else {
+                    textContent.innerText = "¡Terminado!";
+                    setTimeout(displayResults, 1000);
+                }
+            }
+
+
+            showNextWord();
+        }
+
+
+        function displayResults() {
+            const feedback = `¡Genial! Has completado el ${textGradeTitle.innerText} a ${currentPpmTarget} palabras por minuto.`;
+            resultFeedback.innerText = feedback;
+
+
+            const nextSubLevel = currentSubLevel + 1;
+            // Comprueba si existe un siguiente subnivel dentro del grado actual
+            if (GRADE_DATA[currentGrade] && GRADE_DATA[currentGrade].texts[nextSubLevel]) {
+                nextActionBtn.innerText = "Siguiente Nivel";
+            } else {
+                nextActionBtn.innerText = "Volver al Inicio";
+            }
+
+
+            showScreen('screen-results');
+        }
+
+
+        function generateRandomSyllables(count) {
+            const consonants = ['p', 'm', 'l', 's', 't', 'd', 'n', 'f', 'r', 'b'];
+            const vowels = ['a', 'e', 'i', 'o', 'u'];
+            let syllables = [];
+            for (let i = 0; i < count; i++) {
+                const randomConsonant = consonants[Math.floor(Math.random() * consonants.length)];
+                const randomVowel = vowels[Math.floor(Math.random() * vowels.length)];
+                syllables.push(randomConsonant + randomVowel);
+            }
+            return syllables.join(' ');
+        }
+
+
+        // Asignar eventos a los botones de nivel
+        document.querySelectorAll('[data-grade]').forEach(button => {
+            button.addEventListener('click', () => {
+                selectGrade(button.dataset.grade, 0);
+            });
+        });
+
+
+        startBtn.addEventListener('click', startRsvp);
+       
+        backBtn.addEventListener('click', () => showScreen('screen-welcome'));
+       
+        nextActionBtn.addEventListener('click', () => {
+            const nextSubLevel = currentSubLevel + 1;
+            // Intenta cargar el siguiente subnivel
+            if (GRADE_DATA[currentGrade] && GRADE_DATA[currentGrade].texts[nextSubLevel]) {
+                selectGrade(currentGrade, nextSubLevel);
+            } else {
+                // Si no hay más, vuelve al inicio
+                showScreen('screen-welcome');
+            }
+        });
+
+
+    </script>
+</body>
+</html>
